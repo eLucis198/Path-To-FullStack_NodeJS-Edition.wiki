@@ -1,6 +1,13 @@
 <h1 align="center">Done</h1>
 
-<p align="center">Technologies that I learned enough to integrate into the project.</p><br />
+<p align="center">Technologies that I learned enough to integrate into the project.</p>
+
+## Contents
+* [NodeJS and npm](#NodeJS-and-npm)
+* [Yarn](#Yarn)
+* [Git and GitHub](#Git-and-GitHub)
+* [Express](#Express)
+* [TypeScript](#TypeScript)
 
 <h2 align="center">NodeJS and npm</h2>
 
@@ -45,7 +52,8 @@ Yarn commands:<br />
 `yarn init` - Creates the package.json file.<br />
 `yarn add` - Adds dependencies to the project.<br />
 `yarn` - Followed by the name of a script from your `packge.json` file to run it.<br />
-`yarn add -D`- You can use the flag `-D` to install as devDependencies.
+`yarn add -D`- You can use the flag `-D` to install as devDependencies.<br />
+`yarn global add` - Will install a package globally, `global` **must** follow `yarn`
 
 If you ever use npm in your project by accident, just delete the `package-lock.json` file and run `yarn` on the root folder<br /><br />
 
@@ -117,3 +125,87 @@ app.get('/', function (req, res) {
 
 app.listen(3000)
 ```
+<br />
+
+<h1 align="center">TypeScript</h1>
+
+> TypeScript is a typed superset of JavaScript that compiles to plain JavaScript.
+
+Best tool for NodeJS, changes your coding for better, looks like OOP 😆.
+
+### Setup
+
+`yarn global add typescript` - First you have to install typescript globally.<br />
+`yarn add typescript -D` - Then install typescript locally as a development dependency.
+
+### Using TypeScript
+
+NodeJS can't understand TypeScript, that's why we need to use a tool to convert TypeScript into JavaScript.
+
+I'll demonstrate two ways of doing it:
+* [ts-node-dev + tsc](#ts-node-dev+tsc)
+* [sucrase + nodemon](#sucrase+nodemon)
+
+### ts-node-dev + tsc
+
+`ts-node-dev` - Executes your TypeScript code and restarts at every update.<br />
+`tsc` - Converts the TypeScrit code to JavaScript to the specified folder.
+
+Install **ts-node-dev** by running `yarn add ts-node-dev -D`
+
+Add this line to your packge.json file.
+```json
+  "scripts": {
+    "server:dev": "ts-node-dev --respawn --transpileOnly src/index.ts"
+  },
+```
+Now you can run `yarn server:dev` to start your project. It restarts automatically.
+
+Run `yarn tsc --init` to init a tsconfig.json file. (Only works with typescript installed globally)<br />
+Add this line to the tsconfig.json file
+```json
+{
+    "compilerOptions": {
+      "outDir": "./build/"
+    }
+}
+```
+
+You can convert your code to javascript just by running `yarn tsc` and the files will be in the `build` folder.
+
+### sucrase + nodemon
+
+**Sucrase doesn't support decorators `@` (Like the ones in TypeORM)**
+
+`yarn add sucrase nodemon -D` - Installs sucrase and nodemon as a devDependencies.
+
+Create a nodemon.json file for configurations.
+```json
+{
+  "watch": ["src"],
+  "ext": "ts",
+  "execMap": {
+    "ts:": "sucrase-node src/server.ts"
+  }
+}
+```
+Alter package.json
+```json
+"scripts": {
+  "dev": "nodemon src/server.ts",
+  "build": "sucrase ./src -d ./dist --transforms typescript,imports"
+},
+```
+`yarn dev` - Runs app.
+`yarn buid` - Builds app.
+
+### Types
+
+You need to install the "types" of your dependencies so typescript can understand what you're doing.
+
+`yarn add @types/express -D` - Install the types of express as a development dependency.
+
+### How I learned
+
+* https://www.youtube.com/watch?v=0mYq5LrQN1s
+* https://www.youtube.com/watch?v=aTf8QTjw4RE
