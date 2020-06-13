@@ -48,3 +48,45 @@ Yarn commands:<br />
 `yarn add -D`- You can use the flag `-D` to install as devDependencies.
 
 If you ever use npm in your project by accident, just delete the `package-lock.json` file and run `yarn` on the root folder
+
+<h2 align="center">Git and GitHub</h2>
+
+> Git is a free and open source distributed version control system designed to handle everything from small to very large projects with speed and efficiency.
+
+* https://git-scm.com/
+* https://github.com/git/git
+
+Git is the ultimate version control tool for your source code. GitHub is used to host your repository online. GitHub desktop is the fastest and easiest way to use Git and GitHub together.
+
+### Setup
+
+Git can be downloaded [here](https://git-scm.com/download).<br />
+GitHub Desktop can be downloaded [here](https://desktop.github.com/)
+
+### Using Git
+
+`.gitignore` is a file that you can create in the root folder of your project that tells Git the files that should be ignored.
+
+`git init` - Initializes a git repository locally.<br />
+`git add .` - Stores snapshot temporary in the index.<br />
+`git commit` - Permanently stores index contents.<br />
+`git log` - Logs commits.
+
+`git branch feature/name` - Creates a branch named **feature/name**.<br />
+`git checkout feature/name` - Switches to the branch named **feature/name**.<br />
+`git merge feature/name` - Merges the branch named **feature/name** to the master.<br />
+`git branch -D feature/name` - Deletes the branch named **feature/name**.
+
+`git remote add origin {github repo url}` - Syncs to your GitHub repo.<br />
+`git push -u origin master` - Pushes master branch to GitHub.<br />
+`git pull origin master` - Pulls from GitHub to the master branch.
+
+### GitHub Desktop
+
+GitHub desktop is so easy to use, just log in and start committing.
+
+### How I learned
+
+* https://git-scm.com/docs/gittutorial
+* https://www.youtube.com/watch?v=MW7hrQe6aYo
+* https://www.youtube.com/watch?v=2T2l2rGRzXs&t
