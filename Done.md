@@ -8,6 +8,7 @@
 * [Git and GitHub](#Git-and-GitHub)
 * [Express](#Express)
 * [TypeScript](#TypeScript)
+* [ESLint](#ESLint)
 
 <h2 align="center">NodeJS and npm</h2>
 
@@ -208,4 +209,75 @@ You need to install the "types" of your dependencies so typescript can understan
 ### How I learned
 
 * https://www.youtube.com/watch?v=0mYq5LrQN1s
+* https://www.youtube.com/watch?v=aTf8QTjw4RE
+<br />
+<h2 align="center">ESLint</h2>
+
+> A pluggable and configurable linter tool for identifying and reporting on patterns in JavaScript.
+
+ESLint fixes TypeScript code errors.
+
+### Setup
+
+Run `yarn add eslint -D` to install eslint as a development dependency.<br />
+Run `yarn add @typescript-eslint/parser @typescript-eslint/eslint-plugin -D` to install the parser and the plugin for TypeScript.
+
+To initialize run `yarn eslint --init` and configure it.
+
+Respond the following questions:
+
+  **How would you like to use ESLint?**
+  To check syntax, find problems, and enforce code style
+
+  **What type of modules does your project use?**
+  JavaScript modules (import/export)
+
+  **Which framework does your project use?**
+  None of these
+
+  **Does your project use TypeScript?**
+  Yes
+
+  **Where does your code run?**
+  Node
+
+  **How would you like to define a style for your project?**
+  Use a popular style guide
+
+  **Which style guide do you want to follow?**
+  Standard: https://github.com/standard/standard
+
+  **What format do you want your config file to be in?**
+  JavaScript
+
+  Select **Yes**
+
+Now you can delete `package-lock.json` that was created and run `yarn`.
+
+Add line to `.eslintrc.js`
+```js
+extends: [
+  'plugin:@typescript-eslint/recommended',
+  'standard'
+],
+```
+
+Now open your vsCode preferences {{ Ctrl - Shift + P  ==>>  preferences: open settings (json) }}
+
+Add the following lines
+```json
+"editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+},
+"eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+]
+```
+All done, now TypeScript is running with ESLint :ok_hand:
+
+### How I learned
+
 * https://www.youtube.com/watch?v=aTf8QTjw4RE
