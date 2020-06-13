@@ -5,6 +5,6 @@
 ### Table of contents
 
 - [Extensions](https://github.com/eLucis198/Path-To-FullStack_NodeJS-Edition/wiki/Extensions)
-- [DONE](https://github.com/eLucis198/Path-To-FullStack_NodeJS-Edition/wiki/Done)
-- [DOING]()
-- [TODO]()
+- [Done](https://github.com/eLucis198/Path-To-FullStack_NodeJS-Edition/wiki/Done)
+- [Doing]()
+- [Todo]()
