@@ -47,7 +47,7 @@ Yarn commands:<br />
 `yarn` - Followed by the name of a script from your `packge.json` file to run it.<br />
 `yarn add -D`- You can use the flag `-D` to install as devDependencies.
 
-If you ever use npm in your project by accident, just delete the `package-lock.json` file and run `yarn` on the root folder
+If you ever use npm in your project by accident, just delete the `package-lock.json` file and run `yarn` on the root folder<br /><br />
 
 <h2 align="center">Git and GitHub</h2>
 
@@ -89,4 +89,31 @@ GitHub desktop is so easy to use, just log in and start committing.
 
 * https://git-scm.com/docs/gittutorial
 * https://www.youtube.com/watch?v=MW7hrQe6aYo
-* https://www.youtube.com/watch?v=2T2l2rGRzXs&t
+* https://www.youtube.com/watch?v=2T2l2rGRzXs&t<br /><br />
+
+<h2 align="center">Express</h2>
+
+> Express is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications.
+
+* https://expressjs.com/pt-br/
+* https://github.com/expressjs/express
+
+Fast, unopinionated, minimalist web framework for node. Meaning, real fast and easy way to make web applications.
+
+### Setup
+
+Run `yarn add express` to install it.
+
+### How to use it
+
+This is a basic code that makes your app listen on port 3000 and send the message `'Hello World'` to the route `/`
+```js
+const express = require('express')
+const app = express()
+
+app.get('/', function (req, res) {
+  res.send('Hello World')
+})
+
+app.listen(3000)
+```
