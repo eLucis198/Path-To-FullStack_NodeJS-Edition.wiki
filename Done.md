@@ -9,6 +9,7 @@
 * [Express](#Express)
 * [TypeScript](#TypeScript)
 * [ESLint](#ESLint)
+* [dotenv](#dotenv)
 
 <h2 align="center">NodeJS and npm</h2>
 
@@ -134,6 +135,9 @@ app.listen(3000)
 
 Best tool for NodeJS, changes your coding for better, looks like OOP 😆.
 
+* https://www.typescriptlang.org/
+* https://github.com/Microsoft/TypeScript
+
 ### Setup
 
 `yarn global add typescript` - First you have to install typescript globally.<br />
@@ -217,6 +221,9 @@ You need to install the "types" of your dependencies so typescript can understan
 
 ESLint fixes TypeScript code errors.
 
+* https://eslint.org/
+* https://github.com/eslint/eslint
+
 ### Setup
 
 Run `yarn add eslint -D` to install eslint as a development dependency.<br />
@@ -281,3 +288,68 @@ All done, now TypeScript is running with ESLint :ok_hand:
 ### How I learned
 
 * https://www.youtube.com/watch?v=aTf8QTjw4RE
+<br />
+
+<h2 align="center">dotenv</h2>
+
+> Dotenv is a zero-dependency module that loads environment variables from a .env file into process.env.+
+
+Basically dotenv's purpose is for you to be able to use environment variables inside your code.<br />
+This environment variables are saved in a file at the project root folder caller `.env`.
+
+* https://github.com/motdotla/dotenv
+
+### Setup
+
+Run `yarn add dotenv` to install the package.
+
+### Using dotenv
+
+Start by creating a file named `.env` at the project's root folder.
+
+This is an example:
+```
+PORT=3333
+
+DB_USER=pguser
+DB_PASSWORD=*#X%!pC4WKD63%6$
+```
+
+To use it, you'll need to call it as soon as possible within your project
+```ts
+require('dotenv').config()
+```
+If needed you could create more than one file and call the one you want based on the environment
+```ts
+require('dotenv').config({
+  path: process.env.NODE_ENV === 'test' ? '.env.test' : '.env.dev'
+})
+``` 
+
+If you're using `import`, **dotenv recommends that you use preload**.
+
+Edit your package.json file, add `--require dotenv/config` to your start script:
+```json
+"scripts": {
+  "server:dev": "ts-node-dev --require dotenv/config --respawn --transpileOnly src/server.ts",
+  "server:devOld": "ts-node-dev --respawn --transpileOnly src/server.ts",
+}
+```
+The require of dotenv is done in the script `--require dotenv/config`, now you can call process.env from anywhere.
+
+You also can call the `.env` file of your choice by adding `dotenv_config_path=.env` to your script:
+```json
+{
+  "scripts":{
+    "server:dev": "ts-node-dev --require dotenv/config --respawn --transpileOnly src/server.ts dotenv_config_path=.env",
+  }
+}
+```
+
+**Remember to always put your `.env` files inside `.gitignore`**<br />
+You can create a file named `.env.example` with only the variable names and put it in your github.
+
+### How I learned
+
+* https://github.com/motdotla/dotenv
+* https://www.youtube.com/watch?v=2G_mWfG0DZE
