@@ -263,22 +263,12 @@ Respond the following questions:
   Use a popular style guide
 
   **Which style guide do you want to follow?**
-  Standard: https://github.com/standard/standard
+  standard
 
   **What format do you want your config file to be in?**
-  JavaScript
+  JSON
 
-  Select **Yes**
-
-Now you can delete `package-lock.json` that was created and run `yarn`.
-
-Add line to `.eslintrc.js`
-```js
-extends: [
-  'plugin:@typescript-eslint/recommended',
-  'standard'
-],
-```
+Now it'll ask you if you want to install a bunch of dependencies with npm, select `no`, copy all the dependencies, write `yarn add `, paste the dependencies, add `-D` to the end, remove eslint from the dependencies.
 
 Now open your vsCode preferences {{ Ctrl - Shift + P  ==>>  preferences: open settings (json) }}
 
@@ -294,6 +284,7 @@ Add the following lines
     "typescriptreact"
 ]
 ```
+Remember to have the ESLint extension installed on VSCode<br />
 All done, now TypeScript is running with ESLint :ok_hand:
 
 ### How I learned
