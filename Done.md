@@ -167,11 +167,22 @@ Add this line to your packge.json file.
 Now you can run `yarn dev` to start your project. It restarts automatically.
 
 Run `yarn tsc --init` to init a tsconfig.json file. (Only works with typescript installed globally)<br />
-Add this line to the tsconfig.json file
+Change these lines to be like this in the tsconfig.json file
 ```json
 {
     "compilerOptions": {
-      "outDir": "./build/"
+      "target": "es2017",
+      "lib": ["es6"],
+      "outDir": "./build",
+      "rootDir": "./src",
+      "removeComments": true,
+      "baseUrl": "./",
+      "paths": {
+        "@controllers": ["./src/controllers/*"],
+        "@models": ["./src/models/*"]
+      }, 
+      "experimentalDecorators": true,
+      "emitDecoratorMetadata": true
     }
 }
 ```
