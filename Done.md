@@ -161,10 +161,10 @@ Install **ts-node-dev** by running `yarn add ts-node-dev -D`
 Add this line to your packge.json file.
 ```json
   "scripts": {
-    "server:dev": "ts-node-dev --respawn --transpileOnly src/index.ts"
+    "dev": "ts-node-dev --respawn --transpileOnly --ignore-watch node_modules --no--notify src/server.ts"
   },
 ```
-Now you can run `yarn server:dev` to start your project. It restarts automatically.
+Now you can run `yarn dev` to start your project. It restarts automatically.
 
 Run `yarn tsc --init` to init a tsconfig.json file. (Only works with typescript installed globally)<br />
 Add this line to the tsconfig.json file
